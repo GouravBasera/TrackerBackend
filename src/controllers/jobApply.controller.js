@@ -41,7 +41,3 @@ export const registerJobProfile = async (req, res) => {
     new ApiResponse(200, jobUser, "User Created Successfully")
   )
 };
-
-export const createJob = async (req, res) => {
-  const {sourceType, sourceUrl, companyName, title, location, workMode, salaryRange, rawDescription, parsedRequirements, status} = req.body
-}

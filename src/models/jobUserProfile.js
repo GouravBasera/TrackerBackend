@@ -50,7 +50,7 @@ const jobUserSchema = new Schema(
         },
         responsibilities: {
           type: Number,
-          default: 25,
+          default: 20,
         },
         education: {
           type: Number,

@@ -34,11 +34,11 @@ const jobMatchesSchema = new Schema({
         preferences: Number
     },
     matchedSkills: {
-        typpe: [String],
+        type: [String],
         default: []
     },
     missingSkills: {
-        typpe: [String],
+        type: [String],
         default: []
     },
     experienceAnalysis: String,

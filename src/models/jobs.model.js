@@ -7,7 +7,7 @@ const jobSchema = new Schema(
       ref: "User",
     },
     sourceType: {
-      type: [String],
+      type: String,
       enum: [
         "MANUAL_PASTE",
         "LINKEDIN_URL",

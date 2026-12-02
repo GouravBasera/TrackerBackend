@@ -38,6 +38,6 @@ const applicationDocumentSchema = new Schema({
 applicationDocumentSchema.index({userId: 1, applicationId: 1, docType: 1})
 
 export const ApplicationDocument = mongoose.model(
-  "ApplicationMDocument",
+  "ApplicationDocument",
   applicationDocumentSchema,
 );

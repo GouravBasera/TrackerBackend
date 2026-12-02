@@ -14,10 +14,6 @@ const applicationsSchema = new Schema({
       ref: "Resume",
     },
     resumeSnapshot: {
-        type: {},
-        required: true
-    },
-    resumeSnapshot: {
       type: Schema.Types.Mixed,
       required: true,
     },

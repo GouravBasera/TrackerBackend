@@ -6,6 +6,8 @@ import authRoutes from './src/routes/auth.route.js'
 import userRoutes from "./src/routes/user.router.js";
 import passVaultRoutes from "./src/routes/passVault.route.js"
 import jobApplyRoutes from "./src/routes/jobApply.route.js"
+import noteRoutes from "./src/routes/notes.route.js"
+import todoRoutes from "./src/routes/todo.route.js"
 
 const app = express();
 
@@ -21,6 +23,8 @@ app.use("/api/v1/auth", authRoutes)
 app.use("/api/v1/users", userRoutes)
 app.use("/api/v1/pass-vault", passVaultRoutes)
 app.use("/api/v1/job", jobApplyRoutes)
+app.use("/api/v1/notes", noteRoutes)
+app.use("/api/v1/todo", todoRoutes)
 
 app.use(errorMiddleware);
 

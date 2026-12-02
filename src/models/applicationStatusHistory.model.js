@@ -1,4 +1,4 @@
-import mongoose, { Schema, Schmea } from "mongoose";
+import mongoose, { Schema } from "mongoose";
 
 const applicationStatusHistorySchema = new Schema({
   userId: {
