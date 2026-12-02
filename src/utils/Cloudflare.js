@@ -69,25 +69,6 @@ export const deleteFile = async (req, res) => {
   }
 };
 
-export const updateFile = async (req, res) => {
-    const { folder, fileName, content } = req.body;
-
-    const params = {
-        Bucket: BUCKET_NAME,
-        Key: `${folder}/${fileName}`,
-        Body: JSON.stringify(content),
-        ContentType: "application/json",
-    };
-
-    try {
-        const command = new PutObjectCommand(params);
-        await s3.send(command);
-        res.status(200).send({ message: "File updated successfully" });
-    } catch (error) {
-        res.status(500).send({ error: error.message });
-    }
-}
-
 export const readFile = async (req, res) => {
     const { folder, fileName } = req.query;
 

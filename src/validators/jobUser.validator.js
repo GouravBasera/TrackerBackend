@@ -1,5 +1,5 @@
 
-import { body } from "express-validator";
+import { body, checkExact } from "express-validator";
 
 export const createJobProfileValidator = [
   body("userId")
@@ -99,4 +99,33 @@ export const createJobProfileValidator = [
 
     return true;
   }),
+];
+
+export const createJobValidator = [
+  checkExact([
+  body("userId")
+    .optional()
+    .isMongoId()
+    .withMessage("Invalid user ID"),
+
+  body("sourceType")
+    .trim()
+    .notEmpty()
+    .withMessage("Source Type is required"),
+
+  body("companyName")
+  .trim()
+  .notEmpty()
+  .withMessage("Company name is required"),
+
+  body("title")
+  .trim()
+  .notEmpty()
+  .withMessage("Title Cannot be Empty"),
+
+  body("rawDescription")
+  .trim()
+  .notEmpty()
+  .withMessage("Description Cannot be Empty"),
+  ], {message: "Unexpected Fields"})
 ];

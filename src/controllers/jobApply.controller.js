@@ -42,4 +42,6 @@ export const registerJobProfile = async (req, res) => {
   )
 };
 
-export const generateCoverLetter = async (req, res) => {}
+export const createJob = async (req, res) => {
+  const {sourceType, sourceUrl, companyName, title, location, workMode, salaryRange, rawDescription, parsedRequirements, status} = req.body
+}
