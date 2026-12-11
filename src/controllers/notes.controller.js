@@ -1,6 +1,7 @@
 import { ApiError } from "../utils/ApiError.js"
 import { ApiResponse } from "../utils/ApiResponse.js"
 import { Note } from "../models/notes.model.js"
+import { User } from "../models/user.model.js"
 
 export const createNote = async (req, res) => {
     const {title, description, todo} = req.body;
@@ -69,4 +70,9 @@ export const getNoteById = async (req, res) => {
 
 export const getNotes = async (req, res) => {
     const userId = req.user._id;
+    const user = await User.findOne({_id: userId});
+
+    if(!user){
+        throw new ApiError(404, "User not found")
+    }
 }
