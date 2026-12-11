@@ -9,7 +9,7 @@ const errorMiddleware = (err, req, res, next) => {
   if (!(error instanceof ApiError)) {
     error = new ApiError(
       error.statusCode || 500,
-      error.statusCode ? error.message : "Internal Server Error",
+      error.statusCode ? `Left ${error.statusCode} ${error}` : `${error}`,
     );
   }
 

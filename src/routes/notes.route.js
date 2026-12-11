@@ -1,8 +1,8 @@
 import { Router } from "express";
-import verifyJWT from "../middleware/auth.middleware.js"
-import { createTodoValidator, createNoteValidator } from "../validators/notes.validator";
+import { verifyJWT } from "../middleware/auth.middleware.js"
+import { createNoteValidator } from "../validators/notes.validator.js";
 import {validationRequest} from "../middleware/validateRequest.middleware.js";
-import { createNote, createTodo } from "../controllers/notes.controller";
+import { createNote } from "../controllers/notes.controller.js";
 
 const app = Router()
 

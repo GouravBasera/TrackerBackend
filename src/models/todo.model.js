@@ -7,7 +7,12 @@ const todoSchema = new Schema({
         trim: true,
         unique: true
     },
-    status: Enumerator(['Not Started', 'In Progress', 'Completed']),
+    status: {
+        type: String,
+        enum: ['Not Started', 'In Progress', 'Completed'],
+        default: 'Not Started',
+        required: true
+    }
 })
 
 export const Todo = mongoose.model("Todo", todoSchema)

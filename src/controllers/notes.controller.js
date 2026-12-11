@@ -70,9 +70,21 @@ export const getNoteById = async (req, res) => {
 
 export const getNotes = async (req, res) => {
     const userId = req.user._id;
+    
     const user = await User.findOne({_id: userId});
 
     if(!user){
         throw new ApiError(404, "User not found")
+    };
+
+    const notesArray = await Note.find({owner: user})
+
+    if(notesArray.length <= 0){
+        throw new ApiError(404, "No notes found")
     }
+
+    return res.status(200).json(
+        new ApiResponse(200, notesArray)
+    )
+
 }

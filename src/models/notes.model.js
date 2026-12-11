@@ -25,4 +25,4 @@ const notesSchema = new Schema(
   { timestamps: true },
 );
 
-export const Todo = mongoose.model("Todo", todoSchema);
+export const Note = mongoose.model("Note", notesSchema);
